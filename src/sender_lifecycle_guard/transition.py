@@ -16,10 +16,11 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from enum import StrEnum
+from types import MappingProxyType
 from typing import Any
 
 from sender_lifecycle_guard.advisory_lock import SENDER_DEPARTED_REASON, AdvisoryLockPort
@@ -167,7 +168,9 @@ class TransitionPlanRecord:
     created_by_id: str
     confirmed_by_id: str = ""
     confirmed_at: str = ""
-    result_payload: Mapping[str, Any] = freeze_json({})
+    result_payload: Mapping[str, Any] = field(
+        default_factory=lambda: MappingProxyType({})
+    )
 
 
 @dataclass(frozen=True)
